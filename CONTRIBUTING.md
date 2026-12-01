@@ -6,7 +6,6 @@ Each contributor works **only** on their own branch:
 
 | Branch     | Owner                    |
 | ---------- | ------------------------ |
-| `Abdallah` | Abdallah                 |
 | `Adham`    | `adhamredwan46`          |
 | `Elsam`    | `eslamramadankamil-tech` |
 | `Mohyee`   | `mmohyee100-cloud`       |
