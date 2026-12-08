@@ -1,104 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Hub - Contact</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact the Student Hub team with your questions, ideas or feedback.">
+  <title>Contact — Student Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-            <a href="index.html" class="logo">
-                <img src="images/logo.jpeg" alt="Student Hub" height="40">
-            </a>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="index.html">
+        <img src="images/logo.jpeg" alt="Student Hub" height="54">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resources.html">Study Resources</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="clubs.html">Student Clubs</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="resources.html">Resources</a></li>
-                <li><a href="courses.html">Courses</a></li>
-                <li><a href="clubs.html">Clubs</a></li>
-                <li><a href="events.html">Events</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <!-- Main Content -->
+  <main id="main">
 
-    <main class="contact">
+    <!-- Page intro -->
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <p class="eyebrow">Get in touch</p>
+        <h1>We’d love to hear from you.</h1>
+        <p class="page-lead">Questions, ideas or feedback — send us a message and the Student Hub team will get back to you.</p>
+      </div>
+    </section>
 
-        <h1>Contact Us</h1>
-        <p>We'd love to hear from you!</p>
+    <!-- Contact -->
+    <section class="section contact-section">
+      <div class="container contact-layout">
 
-        <form>
+        <form class="contact-form" method="post">
+          <div class="form-field">
+            <label for="name">Your name</label>
+            <input class="form-control" type="text" id="name" name="name" autocomplete="name" required>
+          </div>
 
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" required>
+          <div class="form-field">
+            <label for="email">Your email</label>
+            <input class="form-control" type="email" id="email" name="email" autocomplete="email" required>
+          </div>
 
-            <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" required>
+          <div class="form-field">
+            <label for="message">Your message</label>
+            <textarea class="form-control" id="message" name="message" rows="6" required></textarea>
+          </div>
 
-            <label for="message">Your Message</label>
-            <textarea id="message" name="message" required></textarea>
-
-            <button type="submit">Send Message</button>
-
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="form-note">We usually reply within two working days.</p>
         </form>
 
-        <section class="contact-info">
+        <aside class="contact-info">
+          <h2>Contact information</h2>
+          <p>Reach the team directly or drop by the Student Hub office.</p>
 
-            <h2>Contact Information</h2>
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:info@studenthub.com">info@studenthub.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Phone</span>
+              <a href="tel:+201000000000">+20 100 000 0000</a>
+            </li>
+            <li>
+              <span class="contact-label">Address</span>
+              <span>University Campus, Egypt</span>
+            </li>
+          </ul>
+        </aside>
 
-            <p>Email: info@studenthub.com</p>
-            <p>Phone: +20 100 000 0000</p>
-            <p>Address: University Campus, Egypt</p>
+      </div>
+    </section>
 
-        </section>
+  </main>
 
-    </main>
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-about">
+        <a class="footer-logo" href="index.html">Student Hub</a>
+        <p>Everything you need as a university student in one place. Learn, explore, and grow with us.</p>
+      </div>
 
+      <nav class="footer-links" aria-label="Footer navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="resources.html">Study Resources</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="clubs.html">Student Clubs</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
 
-
-<footer class="footer">
-
-    <div class="footer-container">
-
-        <!-- About Section -->
-        <div class="footer-about">
-            <h2>Student Hub</h2>
-            <p>
-                Everything you need as a university student
-                in one place. Learn, explore, and grow with us.
-            </p>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer-links">
-            <h3>Quick Links</h3>
-
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="resources.html">Resources</a></li>
-                <li><a href="courses.html">Courses</a></li>
-                <li><a href="clubs.html">Clubs</a></li>
-                <li><a href="events.html">Events</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </div>
-
+      <div class="footer-bottom">
+        <p>© 2026 Student Hub. All rights reserved.</p>
+      </div>
     </div>
-
-    <!-- Copyright -->
-    <div class="footer-bottom">
-        <p>
-            &copy; 2026 Student Hub.
-            All Rights Reserved.
-        </p>
-    </div>
-
-</footer>
-
-
+  </footer>
 </body>
 </html>
