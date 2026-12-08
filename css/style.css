@@ -1,292 +1,310 @@
-/*
-  ==========================================================================
-  Student Hub — style.css
-  ==========================================================================
-  الملف المشترك الوحيد لكل الصفحات.
-  صاحبه: الشخص 1 (الأساس)، وكل صاحب مكوّن بيكتب في قسمه هو بس.
-
-  ترتيب التحميل في كل صفحة HTML:
-    1) css/style.css
-    2) css/<page>.css
-
-  الأقسام:
-    1) Tokens   — الشخص 1
-    2) Base     — الشخص 1
-    3) Layout   — الشخص 1
-    4) Navbar   — الشخص 3
-    5) Cards    — الشخص 2
-    6) Filters  — الشخص 2
-    7) Buttons  — الشخص 5
-    8) Footer   — الشخص 4
-
-  ممنوع:
-    - أي تنسيق خاص بصفحة معينة هنا.
-    - تكرار شكل الكارت أو الزرار في ملف صفحة.
-    - تثبيت ارتفاع الكروت أو الأقسام.
-    - JavaScript أو frameworks.
-  ==========================================================================
-*/
 
 /* ==========================================================================
-   نظام تسمية الـClasses — اتفاق الفريق
-   ==========================================================================
-   1) كل الأسماء lowercase-kebab-case فقط.
-      صح: card-media / event-date / page-hero
-      غلط: cardMedia / Card_Media / card_media
-
-   2) المكوّن الأساسي = block.
-      أمثلة: card / btn / navbar / footer / page-hero / section-heading.
-
-   3) جزء من المكوّن = block-part.
-      أمثلة: card-media / card-body / event-date / footer-links.
-
-   4) الشكل المختلف = block + variant class.
-      الكارت: class="card resource-card"
-      الزرار: class="btn btn-primary"
-      الفاريانت مش بيشتغل لوحده؛ لازم يكون معاه الـblock.
-      لو التغيير سلوك/حالة ثابتة على نفس المكوّن، ممكن block--modifier
-      زي card--interactive (شرطتين). الجزء العادي بشرطة واحدة زي card-media.
-
-   5) الحالة = state class أو aria.
-      الناف بار: aria-current="page" فقط، مفيش class اسمه active.
-      فلاتر ثابتة: is-active.
-      زرار متعطل: disabled أو aria-disabled="true".
-
-   6) أي section لازم يكون جواها .container.
-      ممنوع section-inner / why-inner / footer-container لوحدهم.
-
-   7) ممنوع أسماء عامة زي content / image / box / left / right.
-      استخدم اسم واضح: hero-copy / hero-media / event-action.
-
-   8) ممنوع IDs للتنسيق.
-      الـID للـanchor أو الـlabel فقط.
+   1) Tokens — المتغيرات
    ========================================================================== */
+:root {
+  /* الألوان */
+  --color-primary: #4E46C8;
+  --color-secondary: #176B5D;
+  --color-bg: #F7F8FC;
+  --color-surface: #FFFFFF;
+  --color-text: #17243C;
+  --color-text-muted: #596579;
+  --color-border: #E3E6EE;
+  --color-tint: #EEEDFC;          /* Hero / بطاقة معلومات */
+  --color-section-alt: #F0F2F8;   /* Popular Resources */
+  --color-footer-bg: #16243B;
+  --color-footer-text: #CBD2E1;
+
+  /* الخط */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* المسافات */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* التخطيط */
+  --container-max: 1200px;
+  --container-gutter: 32px;
+  --grid-gap: 24px;
+}
+
 
 /* ==========================================================================
-   1) TOKENS — الشخص 1
-   ==========================================================================
-   المطلوب: تعريف المتغيرات المشتركة هنا فقط.
-
-   الألوان:
-     الأساسي:              #4E46C8
-     الثانوي:              #176B5D
-     خلفية الصفحة:          #F7F8FC
-     سطح الكروت:            #FFFFFF
-     النص الأساسي:          #17243C
-     النص الثانوي:          #596579
-     الحدود:                #E3E6EE
-     خلفية Hero:            #EEEDFC
-     خلفية Popular:         #F0F2F8
-     خلفية الفوتر:          #16243B
-     نص الفوتر:             #CBD2E1
-
-   الخط:
-     Inter ثم system-ui.
-
-   المقاسات:
-     نص عادي:              16px / 24px
-     نص صغير:              14px / 21px
-     عنوان كارت:           20px / 28px
-     عنوان قسم:            32px / 40px
-     عنوان صفحة داخلية:    44px / 54px
-     عنوان صفحة موبايل:    36px / 44px
-     عنوان Hero:           56px / 64px
-     عنوان Hero أصغر:      40px / 45px
-
-   المسافات:
-     4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80
-
-   العرض:
-     أقصى عرض للحاوية:     1200px
-     هامش جانبي:           32px
-     هامش جانبي موبايل:    24px
+   2) Base — إعادة الضبط
    ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 
 /* ==========================================================================
-   2) BASE — الشخص 1
-   ==========================================================================
-   المطلوب:
-     - شيل الـmargin الافتراضي من body.
-     - طبّق box-sizing: border-box على كل العناصر.
-     - حدّد الخط والخلفية والنص الأساسي.
-     - خلّي الصور ما تتخطّاش عرض الحاوية.
-     - خلّي الحقول والأزرار ترث الخط.
-     - شيل الـmargin الافتراضي من العناوين والقوائم.
-     - حدّد :focus-visible بسُمك 3px وبُعد 3px.
-     - دعم prefers-reduced-motion.
-     - كلاس .sr-only للنص المخفي بصريًا.
-     - كلاس .skip-link للتنقل بالكيبورد.
-     - كلاس .page-lead للنص التمهيدي في صفحات داخلية وHero.
+   3) Accessibility — إتاحة
    ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 
 /* ==========================================================================
-   3) LAYOUT — الشخص 1
-   ==========================================================================
-   الكلاسات المشتركة:
-     .container
-     .section / .section--tight
-     .grid / .grid-3 / .grid-4
-     .section-heading / .section-description
-     .eyebrow / .eyebrow-dot / .eyebrow-light
-     .page-hero / .page-hero-inner / .page-lead
-     .page-note
-     .result-count
-
-   المطلوب:
-     - .container:
-         أقصى عرض 1200px.
-         الهوامش الجانبية 32px.
-         عند 480px الهوامش تبقى 24px.
-         المحتوى يبقى 704px على التابلت و327px على الموبايل.
-     - .grid: الفاصل 24px.
-     - .grid-3 و .grid-4 ينزلوا لعمود واحد عند max-width: 768px.
-     - .section-heading:
-         العنوان والرابط أو العدّاد جنب بعض على الديسكتوب.
-         الرابط ينزل تحت العنوان عند 768px.
-         يستخدم مع أي صفحة، وممنوع تعمل نسخة خاصة بكل صفحة.
-     - .eyebrow للتسمية الصغيرة فوق العناوين.
-     - .page-note للنص الصغير المهمّش (ملاحظة تحت الـHero أو نص صغير مشابه).
-     - .result-count لعدّاد النتائج/العناصر (8 resources / 6 courses / 8 clubs / 5 events).
-     - .page-hero لمقدمة الصفحات الداخلية:
-         تسمية صغيرة، عنوان، وصف، بفاصل 12px.
-         العنوان 44px / 54px.
-         على الموبايل 36px / 44px.
+   4) Layout — الحاوية والشبكات
    ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.section {
+  padding-block: var(--space-20);
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 
 /* ==========================================================================
-   4) NAVBAR — الشخص 3
-   ==========================================================================
-   الصفحات: كل الست صفحات.
-   الكلاسات: .site-header / .navbar / .logo / .nav-links.
-
-   المطلوب:
-     - خلفية بيضاء وحد سفلي خفيف.
-     - يستخدم نفس عرض .container.
-     - ديسكتوب: الشعار والروابط في صف واحد.
-     - عند 768px: الشعار فوق، والروابط تحته وتلف عند ضيق العرض.
-     - نفس ترتيب الروابط الستة في كل الصفحات:
-         Home، Study Resources، Courses، Student Clubs، Events، Contact.
-     - الرابط الحالي يتحدد بـ aria-current="page" فقط.
-         ممنوع class اسمه active.
-     - ممنوع hamburger.
-     - ممنوع أي رابط يختفي على أي مقاس.
-     - تأكد إن كل الروابط باينة على 375px.
-     - لا تنسى :focus-visible واضح.
+   5) Section heading — عناوين الأقسام
    ========================================================================== */
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+}
+
+.section-heading > a {
+  flex-shrink: 0;
+}
+
+.section-description {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.eyebrow-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.eyebrow-light {
+  color: var(--color-surface);
+}
+
 
 /* ==========================================================================
-   5) CARDS — الشخص 2
-   ==========================================================================
-   الكارت الأساسي:
-     .card
-     .card--interactive
-     .card-media
-     .card-body
-     .card-meta
-     .card-title
-     .card-text
-     .card-author
-     .card-action
-     .card-link
-     .card-footer
-     .member-count
-
-   الفاريانتس (تتكتب مع .card):
-     .service-card
-     .resource-card
-     .course-card
-     .club-card
-     .event-card
-
-   المطلوب:
-     - خلفية بيضاء.
-     - حد 1px بلون #E3E6EE.
-     - زوايا 16px.
-     - ظل 0 4px 18px rgba(23,36,60,.05).
-     - padding المحتوى 24px.
-     - الكارت = صورة أو غلاف فوق + محتوى تحت.
-     - الصورة تملأ العرض من غير تشويه.
-     - جسم الكارت Flex column.
-     - الإجراء في آخر الكارت عشان الأزرار تتساوى داخل الصف.
-     - hover للكروت التفاعلية فقط:
-         يرفع الكارت 4px.
-         ظل أقوى.
-         المدة 180ms.
-         داخل media hover:hover.
-     - أوقف الحركة مع prefers-reduced-motion.
-     - متثبتش ارتفاع الكارت.
-     - كارت الحدث يستخدم .card للشكل + .event-card للتخطيط الأفقي.
-     - كارت النادي واحد في Home وStudent Clubs، وممنوع نسخة تانية.
-     - .member-count مشترك بين كارت النادي في Home وStudent Clubs.
+   6) Page hero — مقدمة الصفحات الداخلية
    ========================================================================== */
+.page-hero {
+  padding-block: var(--space-16);
+  background: var(--color-tint);
+}
+
+.page-hero-inner {
+  max-width: 760px;
+}
+
+.page-hero h1 {
+  font-size: 44px;
+  line-height: 54px;
+  font-weight: 700;
+}
+
+.page-lead {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.page-note {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-muted);
+}
+
+.result-count {
+  margin-bottom: var(--space-6);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-muted);
+}
+
 
 /* ==========================================================================
-   6) FILTERS — الشخص 2
-   ==========================================================================
-   تستخدم في: Study Resources وStudent Clubs.
-   الكلاسات: .filter-row / .filter-pill / .is-active
-
-   المطلوب:
-     - .filter-row صف بيلف بفاصل 10px.
-     - .filter-pill خلفية بيضاء + حد ظاهر + زوايا كاملة.
-     - .filter-pill.is-active بنفسجي بنص أبيض.
-     - التصنيفات للعرض فقط، مفيش فلترة وهمية.
-     - ممنوع تكرار نفس الشكل في resources.css أو clubs.css.
+   7) Navbar — مسؤول: التاسك 3
+   اكتب هنا فقط: site-header / navbar / logo / nav-links / aria-current="page"
    ========================================================================== */
+/* Navbar */
+
 
 /* ==========================================================================
-   7) BUTTONS — الشخص 5
-   ==========================================================================
-   تستخدم في: كل الصفحات.
-   الكلاسات: .btn / .btn-primary / .btn-secondary / .btn-text
-             .btn-outline-light.
-
-   المطلوب:
-     - Primary: بنفسجي ونص أبيض.
-     - Secondary: أبيض بحد ظاهر.
-     - Text action: بنفسجي من غير خلفية.
-     - Outline light: للخلفيات الغامقة فقط.
-     - الأزرار المعبّأة: ارتفاع أدنى 44px وزوايا 10px.
-     - الحالات: hover / focus-visible / active / disabled.
-     - انتقال اللون 160ms.
-     - نفس الشكل ينفع لرابط تنقّل زي Register ولزر إرسال الفورم.
-     - لا تعرض زرار كأنه شغال وهو ملوش وظيفة.
+   8) Cards — مسؤول: التاسك 2
+   اكتب هنا فقط: card / card--interactive / card-* / member-count والفاريانتس
    ========================================================================== */
+/* Cards */
+
 
 /* ==========================================================================
-   8) FOOTER — الشخص 4
-   ==========================================================================
-   الصفحات: كل الست صفحات.
-   الكلاسات:
-     .container + .footer-container
-     .footer-about
-     .footer-logo
-     .footer-links
-     .footer-bottom
-
-   المطلوب:
-     - خلفية #16243B.
-     - النص الثانوي #CBD2E1.
-     - الشعار والروابط باللون الأبيض.
-     - يستخدم نفس عرض .container.
-     - padding رأسي 40px.
-     - الترتيب: الشعار، الوصف، الروابط الستة، حقوق النشر.
-     - الروابط تلف بفاصل أفقي 24px ورأسي 12px.
-     - focus واضح على الخلفية الكحلي.
-     - نفس الفوتر في الست صفحات بدون نسخ مختلفة.
+   9) Filters — مسؤول: التاسك 2
+   اكتب هنا فقط: filter-row / filter-pill / is-active
    ========================================================================== */
+/* Filters */
+
 
 /* ==========================================================================
-   تنبيه نهائي
-   ==========================================================================
-   - أي تعديل على الكروت يرجع للشخص 2.
-   - أي تعديل على الأزرار يرجع للشخص 5.
-   - أي class مشترك جديد يتحدد هنا ويتبلّغ للفريق.
-   - متستخدمش أي اسم من الأسماء القديمة:
-       content / image / student-life / student-life-cards /
-       resource-cards / club-cards / courses / hero-lead /
-       book-cover / resource-info / club-image / club-info /
-       club-media / club-tag / club-body / club-desc /
-       join-btn / btn-ghost / section-desc / section-inner / why-inner /
-       active / club-meets
+   10) Buttons — مسؤول: التاسك 5
+   اكتب هنا فقط: btn / btn-primary / btn-secondary / btn-text / btn-outline-light
    ========================================================================== */
+/* Buttons */
+
+
+/* ==========================================================================
+   11) Footer — مسؤول: التاسك 4
+   اكتب هنا فقط: footer / footer-container / footer-about / footer-logo /
+   footer-links / footer-bottom
+   ========================================================================== */
+/* Footer */
+
+
+/* ==========================================================================
+   12) Responsive — التابلت والموبايل
+   ========================================================================== */
+@media (max-width: 768px) {
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* رابط «عرض الكل» ينزل تحت العنوان */
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-hero {
+    padding-block: var(--space-12);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-gutter: 24px;
+  }
+
+  .page-hero h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}

@@ -1,117 +1,108 @@
-/*
-  ==========================================================================
-  Home — css/home.css
-  ==========================================================================
-  الصفحة: index.html
-  صاحب الملف: الشخص 1
-  الملف المشترك: css/style.css — يتم تحميله قبل هذا الملف.
-
-  الكلاسات المشتركة المستخدمة:
-    .container / .section / .grid .grid-3
-    .section-heading / .section-description / .eyebrow
-    .page-lead / .card / .card--interactive / .btn .btn-primary
-
-  كلاسات الصفحة:
-    .hero / .hero-inner / .hero-copy / .hero-media
-    .hero-caption
-    .services / .service-grid / .service-card / .service-number
-    .popular-resources / .resource-grid
-    .find-your-people / .club-grid
-
-  من style.css:
-    .page-note / .member-count
-
-  الأقسام المطلوبة:
-    1) Hero
-    2) كروت الخدمات (6 كروت)
-    3) Popular Resources (3 كروت)
-    4) Find Your People (3 كروت)
-    5) التجاوب (768px و480px)
-  ==========================================================================
-*/
-
 /* ==========================================================================
-   1) HERO
-   ==========================================================================
-   المطلوب:
-     - خلفية القسم #EEEDFC.
-     - النص والرسم جنب بعض على الديسكتوب.
-     - الفاصل بينهم 64px.
-     - النص أولًا في ترتيب القراءة.
-     - عند 768px:
-         النص أولًا.
-         الرسم تحته.
-         الفاصل 32px.
-     - عنوان Hero:
-         56px / 64px على الديسكتوب.
-         40px / 45px على المقاسات الأصغر.
-     - .page-lead مستخدم من style.css، متعيدش تعريفه هنا.
-     - الزر الأساسي .btn .btn-primary.
-     - الصورة .hero-media بزوايا ناعمة وظل خفيف.
-     - .hero-caption تحت الصورة.
-     - .page-note نص صغير تحت الزر (من style.css).
-     - لا تثبت ارتفاع القسم.
+   Student Hub — home.css  (index.html)
+   تنسيق الصفحة الرئيسية فقط. المكوّنات المشتركة (الكروت، الأزرار، الناف بار،
+   الفوتر) موجودة في style.css ومتتكررش هنا.
    ========================================================================== */
 
-/* ==========================================================================
-   2) كروت الخدمات — 6 كروت
-   ==========================================================================
-   المطلوب:
-     - 6 كروت خدمات.
-     - استخدم .grid .grid-3 .service-grid.
-     - عمود واحد عند 768px.
-     - الفاصل 24px من .grid.
-     - كل كارت: .card .card--interactive .service-card.
-     - ممنوع عمل كارت جديد خاص بالـHome.
-     - كل كارت فيه: .service-number، .card-title، .card-text، .card-link.
-     - الرابط في آخر الكارت.
-     - روابط حقيقية لصفحات المشروع، مش أزرار وهمية.
-   ========================================================================== */
 
 /* ==========================================================================
-   3) POPULAR RESOURCES
-   ==========================================================================
-   المطلوب:
-     - خلفية القسم #F0F2F8.
-     - 3 كروت موارد.
-     - استخدم .grid .grid-3 .resource-grid.
-     - عمود واحد عند 768px.
-     - رابط «عرض الكل» .card-link بجوار عنوان القسم على الديسكتوب.
-     - الرابط ينزل تحت العنوان على التابلت والموبايل عن طريق .section-heading.
-     - استخدام كارت الشخص 2: .card .resource-card.
-     - ترتيب كارت المورد:
-         .card-media، .card-meta، .card-title، .card-author،
-         ثم Download داخل .card-action.
+   Hero
    ========================================================================== */
+.hero {
+  padding-block: var(--space-20);
+  background: var(--color-tint);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.hero-copy h1 {
+  font-size: 56px;
+  line-height: 64px;
+  font-weight: 700;
+}
+
+.hero-copy .page-note {
+  margin-top: var(--space-6);
+}
+
+.hero-media {
+  margin: 0;
+  min-width: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.hero-caption {
+  margin-top: var(--space-3);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-muted);
+}
+
 
 /* ==========================================================================
-   4) FIND YOUR PEOPLE
-   ==========================================================================
-   المطلوب:
-     - 3 كروت أندية.
-     - استخدم .grid .grid-3 .club-grid.
-     - عمود واحد عند 768px.
-     - نفس شكل كارت الأندية الموجود في صفحة Student Clubs:
-         .card .club-card
-         .card-media
-         .card-body
-         .card-meta
-         .card-title
-         .card-text
-         .card-footer
-         .member-count + .card-link
-     - متعملش نسخة خاصة من كارت النادي هنا.
+   Services — 6 كروت خدمات (الكارت نفسه في style.css)
    ========================================================================== */
+.service-card {
+  padding: var(--space-6);
+}
+
+.service-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  margin-bottom: var(--space-4);
+  padding-inline: var(--space-2);
+  border-radius: 10px;
+  background: var(--color-tint);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
 
 /* ==========================================================================
-   5) التجاوب
-   ==========================================================================
-   المطلوب:
-     - استخدم max-width: 768px للتحويل لعمود واحد.
-     - استخدم max-width: 480px لتعديلات الموبايل.
-     - تأكد إن مفيش تمرير أفقي على 375px.
-     - تأكد إن العناوين والنصوص مش مقصوصة.
-     - تأكد إن كل الروابط بتتنقل بالكيبورد.
-     - 3 صور: home-1440.png / home-768.png / home-375.png.
-   ==========================================================================
-*/
+   Popular Resources — 3 موارد (كروت resource-card من style.css)
+   ========================================================================== */
+.popular-resources {
+  background: var(--color-section-alt);
+}
+
+
+/* ==========================================================================
+   Find Your People — 3 أندية (كروت club-card من style.css)
+   المسافات والأعمدة من .section و .grid .grid-3 في style.css.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero {
+    padding-block: var(--space-16);
+  }
+
+  /* النص الأول، والصورة تحته */
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .hero-copy h1 {
+    font-size: 40px;
+    line-height: 45px;
+  }
+}
