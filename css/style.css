@@ -1,0 +1,858 @@
+/* ==========================================================================
+   Student Hub — css/style.css
+   الملف المشترك الوحيد لكل الصفحات.
+   ترتيب التحميل في كل صفحة:
+     1) css/style.css
+     2) css/<page>.css
+
+   الأقسام:
+     1) Tokens    — المتغيرات (الألوان / الخط / المسافات / التخطيط)
+     2) Base      — إعادة الضبط + :focus-visible
+     3) Accessibility — .sr-only / .skip-link
+     4) Layout    — .container / .section / .grid / عناوين الأقسام / page-hero
+     5) Navbar    — site-header / navbar / logo / nav-links / aria-current
+     6) Cards     — card + card-* + member-count + الفاريانتس
+     7) Filters   — filter-row / filter-pill / is-active
+     8) Buttons   — btn + btn-primary / btn-secondary / btn-text / btn-outline-light
+     9) Footer    — footer / footer-container / footer-about / footer-links / footer-bottom
+    10) Responsive + prefers-reduced-motion
+
+   قواعد ثابتة:
+     - ممنوع أي تنسيق خاص بصفحة واحدة هنا.
+     - ممنوع تكرار شكل الكارت/الزرار/الفلاتر/النافبار/الفوتر في ملف صفحة.
+     - ممنوع تثبيت ارتفاع للكروت أو الأقسام (نص طبيعي يلف).
+     - ممنوع JavaScript أو frameworks.
+     - ممنوع IDs للتنسيق (الـID للـanchor أو الـlabel فقط).
+     - الحالة: aria-current="page" / is-active / disabled أو aria-disabled="true".
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1) Tokens — المتغيرات
+   ========================================================================== */
+:root {
+  /* الألوان */
+  --color-primary: #4E46C8;
+  --color-primary-hover: #4039B0;
+  --color-primary-active: #342D96;
+  --color-secondary: #176B5D;
+  --color-bg: #F7F8FC;
+  --color-surface: #FFFFFF;
+  --color-text: #17243C;
+  --color-text-muted: #596579;
+  --color-border: #E3E6EE;
+  --color-border-strong: #C9D0DF;
+  --color-tint: #EEEDFC;          /* Hero + بطاقة معلومات التواصل */
+  --color-section-alt: #F0F2F8;   /* Popular Resources + Why Clubs */
+  --color-footer-bg: #16243B;
+  --color-footer-text: #CBD2E1;
+
+  /* الخط */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* المسافات: 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* التخطيط */
+  --container-max: 1200px;
+  --container-gutter: 32px;
+  --grid-gap: 24px;
+
+  /* الشكل */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --shadow-card: 0 4px 18px rgba(23, 36, 60, 0.05);
+  --shadow-card-hover: 0 12px 30px rgba(23, 36, 60, 0.12);
+  --transition-fast: 160ms ease;
+  --transition-card: 180ms ease;
+}
+
+
+/* ==========================================================================
+   2) Base — إعادة الضبط
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+/* كل عنصر قابل للتركيز يظهر بوضوح: 3px إطار + 3px مسافة */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   3) Accessibility — الإتاحة
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 8px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   4) Layout — الحاوية والشبكات والعناوين المشتركة
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.section {
+  padding-block: var(--space-20);
+}
+
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* عناوين الأقسام */
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.section-heading > div {
+  min-width: 0;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
+}
+
+.section-heading > a {
+  flex-shrink: 0;
+}
+
+.section-heading .result-count {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.section-description {
+  margin-top: var(--space-2);
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+/* التسمية الصغيرة فوق العناوين */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.eyebrow-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.eyebrow-light {
+  color: var(--color-surface);
+}
+
+/* مقدمة الصفحات الداخلية */
+.page-hero {
+  padding-block: var(--space-16);
+  background-color: var(--color-tint);
+}
+
+.page-hero-inner {
+  max-width: 760px;
+}
+
+.page-hero h1 {
+  font-size: 44px;
+  line-height: 54px;
+  font-weight: 700;
+}
+
+.page-lead {
+  margin-top: var(--space-3);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+.page-note {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-muted);
+}
+
+.result-count {
+  margin-bottom: var(--space-6);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   5) Navbar — مسؤول: التاسك 3
+   site-header / navbar / logo / nav-links / aria-current="page"
+   ========================================================================== */
+/* Navbar */
+.site-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+  width: 100%;
+  max-width: var(--container-max);
+  min-height: 78px;
+  margin-inline: auto;
+  padding: var(--space-3) var(--container-gutter);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 54px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-block: var(--space-1);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.nav-links a:hover {
+  color: var(--color-primary);
+}
+
+/* الصفحة الحالية تتحدد بالـ aria فقط — ممنوع class اسمه active */
+.nav-links a[aria-current="page"] {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   6) Cards — مسؤول: التاسك 2
+   card / card--interactive / card-media / card-body / card-meta /
+   card-title / card-text / card-author / card-action / card-link /
+   card-footer / member-count
+
+   الفاريانتس تتكتب مع .card دائمًا:
+   .card.service-card / .card.resource-card / .card.course-card /
+   .card.club-card / .card.event-card
+   ========================================================================== */
+/* Cards */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.card-media {
+  flex-shrink: 0;
+  overflow: hidden;
+  background-color: var(--color-section-alt);
+}
+
+.card-media img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* الـ padding 24px هنا على المحتوى فقط، فالصورة تملأ الكارت من الحواف */
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-6);
+}
+
+.card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.card-title {
+  margin-top: var(--space-2);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--color-text);
+  overflow-wrap: break-word;
+}
+
+.card-text {
+  margin-top: var(--space-2);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+.card-author {
+  margin-top: var(--space-1);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-muted);
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.card-link:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* الإجراء في آخر الكارت عشان يتحاذى داخل الصف */
+.card-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+/* رابط الخدمة المباشر جوه .card-body (service-card) */
+.card-body > .card-link {
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.member-count {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-muted);
+}
+
+/* حركة الكروت التفاعلية فقط */
+.card--interactive {
+  transition:
+    transform var(--transition-card),
+    box-shadow var(--transition-card),
+    border-color var(--transition-card);
+}
+
+@media (hover: hover) {
+  .card--interactive:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+
+/* ==========================================================================
+   7) Filters — مسؤول: التاسك 2
+   filter-row / filter-pill / is-active
+   ========================================================================== */
+/* Filters */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: var(--space-6);
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.filter-pill.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+
+/* ==========================================================================
+   8) Buttons — مسؤول: التاسك 5
+   btn / btn-primary / btn-secondary / btn-text / btn-outline-light
+   ========================================================================== */
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Primary — بنفسجي ونص أبيض */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+  background-color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+/* Secondary — أبيض بحد ظاهر */
+.btn-secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-tint);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-secondary:active {
+  background-color: #E4E1FA;
+  border-color: var(--color-primary-active);
+  color: var(--color-primary-active);
+}
+
+/* Text action — بنفسجي من غير خلفية */
+.btn-text {
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.btn-text:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+.btn-text:active {
+  color: var(--color-primary-active);
+}
+
+/* Outline light — للخلفيات الغامقة فقط */
+.btn-outline-light {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.75);
+  color: var(--color-surface);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-surface);
+  color: var(--color-footer-bg);
+}
+
+.btn-outline-light:active {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: var(--color-footer-bg);
+}
+
+.btn-outline-light:focus-visible {
+  outline-color: var(--color-surface);
+}
+
+/* حالة التعطيل — disabled أو aria-disabled="true" */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+  transform: none;
+}
+
+
+/* ==========================================================================
+   9) Footer — مسؤول: التاسك 4
+   footer / footer-container (مع container) / footer-about / footer-logo /
+   footer-links / footer-bottom
+   ========================================================================== */
+/* Footer */
+.footer {
+  padding-block: 40px;
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-8) var(--space-12);
+  align-items: start;
+}
+
+.footer-about p {
+  margin-top: var(--space-3);
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-footer-text);
+}
+
+.footer-logo {
+  display: inline-block;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--color-surface);
+  text-decoration: none;
+}
+
+.footer-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 500;
+  color: var(--color-surface);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--color-footer-text);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  padding-top: var(--space-6);
+  border-top: 1px solid rgba(203, 210, 225, 0.2);
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-footer-text);
+}
+
+/* focus واضح على الخلفية الكحلي */
+.footer :focus-visible {
+  outline-color: var(--color-surface);
+}
+
+
+/* ==========================================================================
+   10) Responsive — التابلت والموبايل + تقليل الحركة
+   ========================================================================== */
+@media (max-width: 768px) {
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* رابط «عرض الكل» أو العدّاد ينزل تحت العنوان */
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-hero {
+    padding-block: var(--space-12);
+  }
+
+  /* النافبار: الشعار فوق والروابط تحته وتلف */
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  .footer-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-gutter: 24px;
+  }
+
+  .section {
+    padding-block: var(--space-12);
+  }
+
+  .page-hero h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .btn {
+    padding-inline: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--interactive,
+  .btn,
+  .card-link,
+  .nav-links a,
+  .footer-links a {
+    transition: none;
+  }
+
+  .card--interactive:hover {
+    transform: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}

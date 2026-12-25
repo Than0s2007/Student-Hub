@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Student Hub — home.css  (index.html)
+   تنسيق الصفحة الرئيسية فقط. المكوّنات المشتركة (الكروت، الأزرار، الناف بار،
+   الفوتر) موجودة في style.css ومتتكررش هنا.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  padding-block: var(--space-20);
+  background: var(--color-tint);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.hero-copy h1 {
+  font-size: 56px;
+  line-height: 64px;
+  font-weight: 700;
+}
+
+.hero-copy .page-note {
+  margin-top: var(--space-6);
+}
+
+.hero-media {
+  margin: 0;
+  min-width: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.hero-caption {
+  margin-top: var(--space-3);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   Services — 6 كروت خدمات (الكارت نفسه في style.css)
+   ملاحظة: padding المحتوى 24px جاي من .card-body في style.css،
+   فممنوع تكرار padding على .service-card هنا.
+   ========================================================================== */
+.service-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  margin-bottom: var(--space-4);
+  padding-inline: var(--space-2);
+  border-radius: 10px;
+  background: var(--color-tint);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+
+/* ==========================================================================
+   Popular Resources — 3 موارد (كروت resource-card من style.css)
+   ========================================================================== */
+.popular-resources {
+  background: var(--color-section-alt);
+}
+
+
+/* ==========================================================================
+   Find Your People — 3 أندية (كروت club-card من style.css)
+   المسافات والأعمدة من .section و .grid .grid-3 في style.css.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero {
+    padding-block: var(--space-16);
+  }
+
+  /* النص الأول، والصورة تحته */
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .hero-copy h1 {
+    font-size: 40px;
+    line-height: 45px;
+  }
+}
