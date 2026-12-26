@@ -1,0 +1,155 @@
+
+.hero {
+  background-color: #EEEDFC;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+
+.hero-copy {
+  width: 55%;
+}
+
+.hero-copy .eyebrow {
+  color: #4E46C8;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.hero-copy h1 {
+  color: #17243C;
+  font-size: 44px;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-copy .page-lead {
+  color: #596579;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.hero-copy .btn {
+  margin-bottom: 12px;
+}
+
+.hero-copy .page-note {
+  color: #596579;
+  font-size: 14px;
+}
+
+.hero-media {
+  width: 45%;
+  background-color: #FFFFFF;
+  border: 1px solid #E3E6EE;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(23, 36, 60, 0.05);
+}
+
+.hero-media img {
+  width: 100%;
+  display: block;
+}
+
+.hero-caption {
+  padding: 16px;
+  color: #17243C;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+
+.services {
+  background-color: #F7F8FC;
+}
+
+
+.service-number {
+  display: inline-block;
+  background-color: #EEEDFC;
+  color: #4E46C8;
+  font-size: 14px;
+  font-weight: bold;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  padding-left: 12px;
+  padding-right: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.service-card .card-title {
+  margin-bottom: 8px;
+}
+
+.service-card .card-text {
+  margin-bottom: 16px;
+}
+
+
+.popular-resources {
+  background-color: #F0F2F8;
+}
+
+.resource-card .card-meta {
+  color: #4E46C8;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.resource-card .card-author {
+  color: #596579;
+  font-size: 14px;
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+.find-your-people {
+  background-color: #F7F8FC;
+}
+
+.club-card .card-meta {
+  color: #176B5D;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.club-card .card-text {
+  margin-bottom: 16px;
+}
+
+.club-card .member-count {
+  color: #596579;
+  font-size: 14px;
+}
+
+
+@media (max-width: 768px) {
+  .hero-inner {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .hero-copy {
+    width: 100%;
+  }
+
+  .hero-media {
+    width: 100%;
+  }
+
+  .hero-copy h1 {
+    font-size: 34px;
+  }
+}
