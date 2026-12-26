@@ -116,3 +116,122 @@
      - 3 صور: contact-1440.png / contact-768.png / contact-375.png.
    ==========================================================================
 */
+.contact-form, .contact-info{
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--space-8);
+  border-radius: 16px;
+}
+
+.contact-layout{
+  display: grid;
+  grid-template-columns: minmax(0, 720fr) minmax(0, 448fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.form-control{
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.form-field label{
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight:600;
+}
+
+.contact-form{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.form-control:focus-visible{
+  border-color: var(--color-primary);
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+textarea.form-control{
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-control::placeholder{
+  color: var(--color-text-muted);
+}
+.form-note{
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.contact-form .btn{
+  align-self: flex-start;
+}
+
+.form-field:has(.form-control:user-invalid)::after{
+  content:"\26A0  Please check this field.";
+  display: block;
+  margin-top: var(--space-2);
+  color: #B42318;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.form-control:user-invalid{
+  border: 2px solid #B42318;
+}
+
+.contact-list{
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-info h2{
+  margin-top: 0;
+}
+
+.contact-info{
+  background-color: var(--color-tint);
+}
+
+.contact-info h2, .contact-list, .contact-list li, .contact-list a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-label{
+  display: block;
+  color: var(--color-primary);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 700;
+}
+
+@media (max-width: 768px){
+  .contact-layout{
+    grid-template-columns:minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px){
+  .contact-form, .contact-info{
+    padding: var(--space-6);
+  }
+}
