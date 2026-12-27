@@ -1,120 +1,126 @@
-/*
-  ==========================================================================
-  Events — css/events.css
-  ==========================================================================
-  الصفحة: events.html
-  صاحب الملف: الشخص 5
-  الملف المشترك: css/style.css — يتم تحميله قبل هذا الملف.
-  المكوّن المشترك الخاص بالشخص 5: قسم Buttons داخل style.css.
+/* Events Section */
+.events-section {
+  background-color: var(--color-bg);
+}
 
-  الكلاسات المستخدمة:
-    المشتركة:
-      .container / .section
-      .page-hero / .page-hero-inner / .eyebrow / .page-lead
-      .section-heading / .section-description
-      .card / .event-card / .card-meta / .card-title / .card-text
-      .btn .btn-primary
-      .result-count
+/* Events List */
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-    الخاصة بالصفحة:
-      .events-section
-      .event-list
-      .event-date / .event-month / .event-day / .event-year
-      .event-details / .event-meta / .event-action
+/* Event Card */
+.event-card {
+  padding: 24px;
 
-  الأقسام:
-    1) مقدمة الصفحة
-    2) شريط الملخص
-    3) قائمة الـ5 أحداث
-    4) شارة التاريخ
-    5) التخطيط على 3 مقاسات
-    6) التجاوب
-  ==========================================================================
-*/
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  gap: 24px;
 
-/* ==========================================================================
-   1) مقدمة الصفحة
-   ==========================================================================
-   المطلوب:
-     - استخدم .page-hero و .page-hero-inner من style.css.
-     - التسمية الصغيرة .eyebrow.
-     - عنوان الصفحة 44px / 54px.
-     - الوصف .page-lead.
-     - على الموبايل العنوان 36px / 44px.
-   ========================================================================== */
+  align-items: center;
+}
 
-/* ==========================================================================
-   2) شريط الملخص
-   ==========================================================================
-   المطلوب:
-     - استخدم .section-heading من style.css.
-     - العنوان + الوصف على الشمال.
-     - .result-count على اليمين: 5 events.
-     - عند ضيق العرض العناصر تلف تحت بعض عن طريق .section-heading.
-     - لا تثبت ارتفاع القسم.
-   ========================================================================== */
+/* Event Date */
+.event-date {
+  width: 88px;
+  min-height: 98px;
 
-/* ==========================================================================
-   3) قائمة الـ5 أحداث
-   ==========================================================================
-   المطلوب:
-     - .event-list قائمة رأسية.
-     - الفاصل بين الكروت 20px.
-     - كل كارت: .card .event-card.
-     - .card يعطي الشكل الأبيض والحد والزوايا والظل.
-     - .event-card يعطي الـpadding 24px والتخطيط الأفقي.
-     - التفاصيل .event-details تشمل:
-         .card-meta (الفئة)
-         .card-title (العنوان)
-         .event-meta (المكان + الوقت)
-         .card-text (الوصف)
-     - الزر .btn .btn-primary داخل .event-action.
-   ========================================================================== */
+  background-color: var(--color-tint);
+  color: var(--color-primary);
 
-/* ==========================================================================
-   4) شارة التاريخ
-   ==========================================================================
-   المطلوب:
-     - .event-date حوالي 88 × 98px.
-     - خلفية #EEEDFC.
-     - لون النص بنفسجي.
-     - .event-month و .event-day و .event-year.
-     - زوايا ناعمة.
-     - تتوسط رأسيًا مع بداية التفاصيل.
-   ========================================================================== */
+  border-radius: 12px;
 
-/* ==========================================================================
-   5) التخطيط على 3 مقاسات
-   ==========================================================================
-   Desktop:
-     - .event-date.
-     - .event-details.
-     - .event-action.
-     - التلاتة في نفس الصف.
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 
-   Tablet — max-width: 768px:
-     - التاريخ جنب التفاصيل.
-     - الزر تحت التفاصيل.
+  flex-shrink: 0;
+}
 
-   Mobile — max-width: 480px:
-     - التاريخ.
-     - التفاصيل.
-     - الزر تحت بعض.
+.event-month {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
 
-   ملاحظات:
-     - استخدم Grid أو Flex.
-     - الزر ميخرجش عن الكارت.
-     - الفاصل لا يقل عن 16px على الموبايل.
-   ========================================================================== */
+.event-day {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+}
 
-/* ==========================================================================
-   6) التجاوب والمراجعة
-   ==========================================================================
-     - كل الأحداث تتقرأ بسهولة على التلات مقاسات.
-     - مفيش تمرير أفقي على 375px.
-     - مفيش نص مقصوص.
-     - زر Register يستخدم .btn .btn-primary من style.css.
-     - الأزرار المشتركة جاهزة لباقي الصفحات.
-     - 3 صور: events-1440.png / events-768.png / events-375.png.
-   ==========================================================================
-*/
+.event-year {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Event Details */
+.event-details {
+  min-width: 0;
+}
+
+.event-details .card-title {
+  margin-bottom: 12px;
+}
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+
+  margin-bottom: 12px;
+
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.event-meta span {
+  overflow-wrap: anywhere;
+}
+
+.event-details .card-text {
+  line-height: 1.6;
+}
+
+/* Register Button */
+.event-action {
+  display: flex;
+  align-items: center;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .event-card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .event-action {
+    grid-column: 2;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .event-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+
+    padding: 20px;
+  }
+
+  .event-date {
+    width: 80px;
+    min-height: 90px;
+  }
+
+  .event-action {
+    grid-column: 1;
+  }
+
+  .event-action .btn {
+    width: 100%;
+  }
+}

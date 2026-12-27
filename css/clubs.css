@@ -119,3 +119,372 @@
      - 3 صور: clubs-1440.png / clubs-768.png / clubs-375.png.
    ==========================================================================
 */
+/* ========================================
+   Hero Section
+======================================== */
+/* ======================================================================
+   Student Clubs — css/clubs.css
+   Page-specific styles only.
+   Load css/style.css before this file.
+   ====================================================================== */
+
+/* 1) HERO */
+.clubs-hero {
+  padding-block: clamp(var(--space-16), 6vw, var(--space-20));
+}
+
+.clubs-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  align-items: center;
+  gap: clamp(var(--space-8), 5vw, 72px);
+}
+
+.clubs-hero-copy {
+  min-width: 0;
+}
+
+.clubs-hero-copy h1 {
+  max-width: 15ch;
+}
+
+.clubs-hero-copy h1 em {
+  color: var(--color-primary);
+  font-style: normal;
+}
+
+.clubs-hero-copy .page-lead {
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-8);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+}
+
+.hero-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-stats dt {
+  color: var(--color-text);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-stats dd {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.clubs-hero-media {
+  position: relative;
+  min-width: 0;
+  padding-inline-start: 28px;
+  padding-bottom: 28px;
+}
+
+.clubs-hero-media > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
+.hero-note {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: max-content;
+  max-width: min(290px, calc(100% - 28px));
+  padding: var(--space-4) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 12px 32px rgb(23 36 60 / 12%);
+}
+
+.note-icon {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--color-tint);
+  color: var(--color-primary);
+  font-size: 20px;
+}
+
+.hero-note .page-note {
+  color: var(--color-text-muted);
+}
+
+.hero-note .page-note strong {
+  color: var(--color-text);
+}
+
+
+/* 2) CLUBS GRID */
+
+.clubs-section {
+  scroll-margin-top: var(--space-6);
+}
+
+.clubs-section .section-heading > div {
+  min-width: 0;
+  max-width: 800px;
+}
+
+.clubs-section .section-description {
+  max-width: 68ch;
+}
+
+.clubs-section .result-count {
+  flex-shrink: 0;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+/* Filter appearance is shared in style.css; this only sets section spacing. */
+
+.clubs-section .filter-row {
+  margin-bottom: var(--space-8);
+}
+
+.club-grid {
+  align-items: stretch;
+}
+
+.club-grid > .club-card {
+  min-width: 0;
+  height: 100%;
+}
+
+
+/* 3) WHY JOIN */
+
+.why-clubs {
+  background: var(--color-section-alt);
+}
+
+.why-heading {
+  max-width: 780px;
+  margin: 0 auto var(--space-8);
+  text-align: center;
+}
+
+.why-heading .eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.why-heading h2 {
+  max-width: 25ch;
+  margin-inline: auto;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.why-heading .section-description {
+  max-width: 65ch;
+  margin: var(--space-3) auto 0;
+}
+
+.why-grid {
+  align-items: stretch;
+}
+
+.why-card {
+  min-width: 0;
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.why-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-4);
+  place-items: center;
+  border-radius: 14px;
+  background: var(--color-tint);
+  color: var(--color-primary);
+}
+
+.why-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.why-card h3 {
+  margin-bottom: var(--space-2);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.why-card p {
+  color: var(--color-text-muted);
+}
+
+
+/* 4) CTA */
+
+.clubs-cta {
+  background: var(--color-bg);
+}
+
+.cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: 20px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: 0 16px 40px rgb(78 70 200 / 16%);
+}
+
+.cta-inner .eyebrow {
+  margin-bottom: 0;
+}
+
+.cta-inner h2 {
+  max-width: 22ch;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cta-text {
+  max-width: 64ch;
+  color: rgb(255 255 255 / 86%);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.cta-inner .btn:focus-visible {
+  outline-color: #fff;
+  outline-offset: 4px;
+}
+
+
+/* 5) RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .clubs-hero {
+    padding-block: var(--space-16);
+  }
+
+  .clubs-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  /* The HTML order already places the copy before the image. */
+
+  .clubs-hero-copy {
+    max-width: 760px;
+  }
+
+  .clubs-hero-media {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .cta-inner {
+    padding: 36px;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .clubs-hero {
+    padding-block: var(--space-12);
+  }
+
+  .clubs-hero-media {
+    padding-inline-start: 16px;
+    padding-bottom: 20px;
+  }
+
+  .hero-note {
+    max-width: calc(100% - 16px);
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .note-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .hero-stats {
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .hero-stats dt {
+    font-size: 23px;
+  }
+
+  .hero-actions,
+  .cta-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn,
+  .cta-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .why-heading {
+    margin-bottom: var(--space-6);
+  }
+
+  .why-card {
+    padding: 22px;
+  }
+
+  .cta-inner {
+    gap: var(--space-3);
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+}

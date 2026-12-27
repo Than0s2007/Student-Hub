@@ -14,7 +14,7 @@
   <header class="site-header">
     <nav class="navbar" aria-label="Main navigation">
       <a class="logo" href="index.html">
-        <img src="images/logo.jpeg" alt="Student Hub" height="54">
+        <img src="images/logo.svg" alt="Student Hub" height="44">
       </a>
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
@@ -77,7 +77,7 @@
             </li>
             <li>
               <span class="contact-label">Address</span>
-              <span>University Campus, Egypt</span>
+              <span>Minya University, Egypt</span>
             </li>
           </ul>
         </aside>
@@ -110,5 +110,31 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    const contactForm = document.querySelector('.contact-form');
+
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      const oldMessage = contactForm.querySelector('.form-success');
+      if (oldMessage) {
+        oldMessage.remove();
+      }
+
+      const successMessage = document.createElement('p');
+      successMessage.className = 'form-note form-success';
+      successMessage.setAttribute('role', 'status');
+      successMessage.textContent = 'Thanks! Your message has been sent. We will get back to you soon.';
+
+      contactForm.reset();
+      contactForm.appendChild(successMessage);
+    });
+  </script>
 </body>
 </html>
